@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe</title>
+</head>
+
+<body style="background-color:beige;padding:50px;">
+
+<h1 style="text-align:center;">TIC TAC TOE</h1>
+
+<div>
+
+<div style="height:150px;background-color:aqua;margin-left:300px;margin-right:300px;display:flex;">
+<div class="box" style="flex:1;margin:10px;background-color:aliceblue;"></div>
+<div class="box" style="flex:1;margin:10px;background-color:aliceblue;"></div>
+<div class="box" style="flex:1;margin:10px;background-color:aliceblue;"></div>
+</div>
+
+<div style="height:150px;background-color:aqua;margin-left:300px;margin-right:300px;display:flex;">
+<div class="box" style="flex:1;margin:10px;background-color:aliceblue;"></div>
+<div class="box" style="flex:1;margin:10px;background-color:aliceblue;"></div>
+<div class="box" style="flex:1;margin:10px;background-color:aliceblue;"></div>
+</div>
+
+<div style="height:150px;background-color:aqua;margin-left:300px;margin-right:300px;display:flex;">
+<div class="box" style="flex:1;margin:10px;background-color:aliceblue;"></div>
+<div class="box" style="flex:1;margin:10px;background-color:aliceblue;"></div>
+<div class="box" style="flex:1;margin:10px;background-color:aliceblue;"></div>
+</div>
+
+</div>
+
+<script>
+
+let boxes=document.querySelectorAll(".box");
+
+let turn="X";
+
+boxes.forEach(function(box){
+
+box.style.display="flex";
+box.style.justifyContent="center";
+box.style.alignItems="center";
+box.style.fontSize="60px";
+box.style.cursor="pointer";
+
+box.onclick=function(){
+
+if(box.innerHTML!=""){
+return;
+}
+
+box.innerHTML=turn;
+
+checkWinner();
+
+turn=(turn=="X")?"O":"X";
+
+};
+
+});
+
+function checkWinner(){
+
+let win=[
+[0,1,2],
+[3,4,5],
+[6,7,8],
+[0,3,6],
+[1,4,7],
+[2,5,8],
+[0,4,8],
+[2,4,6]
+];
+
+for(let p of win){
+
+let a=boxes[p[0]].innerHTML;
+let b=boxes[p[1]].innerHTML;
+let c=boxes[p[2]].innerHTML;
+
+if(a!="" && a==b && b==c){
+
+alert(a+" Wins");
+
+boxes.forEach(function(box){
+box.onclick=null;
+});
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
